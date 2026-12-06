@@ -436,23 +436,114 @@ footer {
     margin-top: 6px;
 }
 
-.home-video-frame {
-    position: relative;
+.carousel {
     width: min(100%, 680px);
-    aspect-ratio: 16 / 9;
     margin: 18px auto 12px;
+}
+
+.carousel-viewport {
+    position: relative;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 8px;
     background: rgba(0, 0, 0, 0.2);
     box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.25);
+    touch-action: pan-y;
 }
 
-.home-video-frame iframe {
-    position: absolute;
-    inset: 0;
+.carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.45s ease-out;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.carousel-slide img,
+.carousel-slide img:hover {
+    display: block;
     width: 100%;
     height: 100%;
-    border: 0;
+    object-fit: cover;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    user-select: none;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-top: -21px;
+    padding: 0;
+    background-color: rgba(40, 32, 74, 0.85);
+    text-shadow: none;
+}
+
+.carousel-btn:hover {
+    background-color: rgb(92, 63, 138);
+}
+
+.carousel-btn svg {
+    display: block;
+}
+
+.carousel-prev {
+    left: 10px;
+}
+
+.carousel-next {
+    right: 10px;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.carousel-dot {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.carousel-dot.is-current {
+    background-color: rgb(117, 234, 255);
+    border-color: rgb(31, 22, 36);
+}
+
+.carousel-btn:focus-visible,
+.carousel-dot:focus-visible {
+    outline: 3px solid rgb(117, 234, 255);
+    outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+    .carousel-btn {
+        width: 36px;
+        height: 36px;
+        margin-top: -18px;
+    }
+
+    .carousel-prev {
+        left: 6px;
+    }
+
+    .carousel-next {
+        right: 6px;
+    }
 }
 
 .home-news-link {
